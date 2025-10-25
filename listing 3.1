@@ -1,0 +1,49 @@
+def swap(arr, i, j, counters):
+    """Допоміжна функція для обміну двох елементів у масиві з підрахунком операцій."""
+    counters['swaps'] += 1
+    arr[i], arr[j] = arr[j], arr[i]
+
+def sink(arr, i, n, counters):
+    """
+    Процедура 'занурення' елемента вниз по купі.
+    i – індекс поточного вузла
+    n – розмір купи
+    """
+    largest = i
+    left = 2 * i + 1
+    right = 2 * i + 2
+
+    if left < n and arr[left] > arr[largest]:
+        largest = left
+
+
+    if right < n and arr[right] > arr[largest]:
+        largest = right
+
+    
+    if largest != i:
+        swap(arr, i, largest, counters)
+        sink(arr, largest, n, counters)
+
+def heap_sort(arr):
+    """Основна функція сортування купою."""
+    counters = {'swaps': 0}
+
+    n = len(arr)
+
+    for i in range(n // 2 - 1, -1, -1):
+        sink(arr, i, n, counters)
+
+    print("--- Фаза 1: Побудова максимальної купи ---")
+    print("Масив після побудови:", arr)
+
+    for i in range(n - 1, 0, -1):
+        swap(arr, 0, i, counters)
+        sink(arr, 0, i, counters)
+
+    print("--- Фаза 2: Сортування ---")
+    print("Відсортований масив:", arr)
+    print("Кількість обмінів:", counters['swaps'])
+
+A = [21, 44, 22, 50, 63, 68, 97, 12, 15]
+heap_sort(A)
